@@ -8,11 +8,9 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          registry-url: https://registry.npmjs.org
-      - run: npm install
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+      - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run lint
       - run: npm run format-check
       - run: npm run build
@@ -23,16 +21,13 @@ jobs:
   publish:
     permissions:
       contents: read
+      id-token: write
     if: github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          registry-url: https://registry.npmjs.org
-      - run: npm install
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+      - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run build
       - run: npm publish || echo "Already published"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
