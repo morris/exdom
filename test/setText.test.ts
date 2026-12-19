@@ -15,6 +15,7 @@ test.describe('setText', () => {
       <p class="escaped"></p>
       <p class="overwrite">Test</p>
       <p class="empty">Test</p>
+      <p class="newline"></p>
 
       <script type="module">
         import { setText, qsr } from '../test-build/src/exdom.js';
@@ -24,6 +25,7 @@ test.describe('setText', () => {
         setText(qsr(document, '.escaped'), 'Hello <i>World</i>!');
         setText(qsr(document, '.overwrite'), 'Overwritten');
         setText(qsr(document, '.empty'), '');
+        setText(qsr(document, '.newline'), 'Hello\\nWorld!');
       </script>
     `);
 
@@ -31,5 +33,6 @@ test.describe('setText', () => {
     await expect(page.locator('.escaped')).toHaveText('Hello <i>World</i>!');
     await expect(page.locator('.overwrite')).toHaveText('Overwritten');
     await expect(page.locator('.empty')).toHaveText('');
+    await expect(page.locator('.newline')).toHaveText('Hello\nWorld!');
   });
 });

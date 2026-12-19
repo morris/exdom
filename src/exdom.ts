@@ -214,8 +214,8 @@ export function setAttr(
 }
 
 /**
- * Sets inner HTML softly, i.e. without changing anything if the inner HTML
- * already matches the given HTML.
+ * Sets inner HTML softly, i.e. tracks the last set HTML value and skips
+ * setting the same value again.
  */
 export function setHTML(el: HTMLElement, html: string) {
   if ((el as SetGuards).__setHTML !== html) {
@@ -227,15 +227,15 @@ export function setHTML(el: HTMLElement, html: string) {
 }
 
 /**
- * Sets inner text softly, i.e. without changing anything if the inner text
- * already matches the given text.
+ * Sets text content softly, i.e. tracks the last set text content and skips
+ * setting the same text content again.
  */
 export function setText(el: HTMLElement, text: string) {
   if ((el as SetGuards).__setText !== text) {
     (el as SetGuards).__setText = text;
     // safe guard if setText() and setHTML() are used on the same element
     (el as SetGuards).__setHTML = NaN;
-    el.innerText = text;
+    el.textContent = text;
   }
 }
 
