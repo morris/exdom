@@ -1,6 +1,6 @@
 # Changelog
 
-## NEXT
+## 3.0.0
 
 - BREAKING: In `setText`, set `textContent` instead of `innerText`
 - Simplify docs
