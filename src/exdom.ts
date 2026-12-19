@@ -1,84 +1,4 @@
 /**
- * Type-safe event listener and dispatch signatures for the custom events
- * defined in `TDetails`.
- */
-export type CustomEventTarget<TDetails> = {
-  addEventListener<TType extends keyof TDetails>(
-    type: TType,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    listener: (ev: CustomEvent<TDetails[TType]>) => any,
-    options?: boolean | AddEventListenerOptions,
-  ): void;
-
-  removeEventListener<TType extends keyof TDetails>(
-    type: TType,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    listener: (ev: CustomEvent<TDetails[TType]>) => any,
-    options?: boolean | EventListenerOptions,
-  ): void;
-
-  dispatchEvent<TType extends keyof TDetails>(
-    ev: _TypedCustomEvent<TDetails, TType>,
-  ): void;
-};
-
-/**
- * Extends an element type with type-safe event listener signatures for the
- * custom events defined in `TDetails`.
- */
-export type CustomEventElement<
-  TDetails,
-  TElement = HTMLElement,
-> = CustomEventTarget<TDetails> & TElement;
-
-/**
- * Internal declaration for the `typeof` trick below.
- * Never actually implemented.
- */
-declare class _TypedCustomEvent<
-  TDetails,
-  TType extends keyof TDetails,
-> extends CustomEvent<TDetails[TType]> {
-  constructor(
-    type: TType,
-    eventInitDict: { detail: TDetails[TType] } & EventInit,
-  );
-}
-
-/**
- * Typed custom event (technically a typed alias of `CustomEvent`).
- * Use with `CustomEventTarget.dispatchEvent` to infer `detail` types
- * automatically.
- */
-export const TypedCustomEvent = (
-  typeof CustomEvent !== 'undefined' ? CustomEvent : undefined
-) as typeof _TypedCustomEvent;
-
-//
-
-/**
- * Escapes HTML in the given text.
- */
-export function escapeHTML(text: string) {
-  return text.replace(ESCAPE_HTML_CHAR_RX, escapeHTMLCharacter);
-}
-
-function escapeHTMLCharacter(character: string) {
-  return ESCAPE_HTML_CHAR_MAP[character as keyof typeof ESCAPE_HTML_CHAR_MAP];
-}
-
-const ESCAPE_HTML_CHAR_RX = /[&<>"']/g;
-const ESCAPE_HTML_CHAR_MAP = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-//
-
-/**
  * Shortcut for `querySelector` with `:scope` prefix.
  */
 export function qs<T extends Element = HTMLElement>(
@@ -187,11 +107,11 @@ export function reconcile<TItem, TChild extends HTMLElement>(
 
   toRemove.forEach((child) => container.removeChild(child));
 
-  children.forEach((child, index) => {
-    if (child !== container.children[index]) {
-      container.insertBefore(child, container.children[index]);
+  for (let i = 0, l = children.length; i < l; ++i) {
+    if (children[i] !== container.children[i]) {
+      container.insertBefore(children[i], container.children[i]);
     }
-  });
+  }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -254,7 +174,7 @@ export function setAttr(
 
 /**
  * Sets one or more attributes softly, i.e. does not make any changes if the
- * attribute already has the probided value. Removes the attribute if the
+ * attribute already has the provided value. Removes the attribute if the
  * provided value is `false` or `undefined` or `null`. Sets the attribute to
  * the empty string if the provided value is `true`.
  */
@@ -392,3 +312,83 @@ function toValue(value: unknown): string | string[] {
 
   return `${value}`;
 }
+
+//
+
+/**
+ * Escapes HTML in the given text.
+ */
+export function escapeHTML(text: string) {
+  return text.replace(ESCAPE_HTML_CHAR_RX, escapeHTMLCharacter);
+}
+
+function escapeHTMLCharacter(character: string) {
+  return ESCAPE_HTML_CHAR_MAP[character as keyof typeof ESCAPE_HTML_CHAR_MAP];
+}
+
+const ESCAPE_HTML_CHAR_RX = /[&<>"']/g;
+const ESCAPE_HTML_CHAR_MAP = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+//
+
+/**
+ * Type-safe event listener and dispatch signatures for the custom events
+ * defined in `TDetails`.
+ */
+export type CustomEventTarget<TDetails> = {
+  addEventListener<TType extends keyof TDetails>(
+    type: TType,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    listener: (ev: CustomEvent<TDetails[TType]>) => any,
+    options?: boolean | AddEventListenerOptions,
+  ): void;
+
+  removeEventListener<TType extends keyof TDetails>(
+    type: TType,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    listener: (ev: CustomEvent<TDetails[TType]>) => any,
+    options?: boolean | EventListenerOptions,
+  ): void;
+
+  dispatchEvent<TType extends keyof TDetails>(
+    ev: _TypedCustomEvent<TDetails, TType>,
+  ): void;
+};
+
+/**
+ * Extends an element type with type-safe event listener signatures for the
+ * custom events defined in `TDetails`.
+ */
+export type CustomEventElement<
+  TDetails,
+  TElement = HTMLElement,
+> = CustomEventTarget<TDetails> & TElement;
+
+/**
+ * Internal declaration for the `typeof` trick below.
+ * Never actually implemented.
+ */
+declare class _TypedCustomEvent<
+  TDetails,
+  TType extends keyof TDetails,
+> extends CustomEvent<TDetails[TType]> {
+  constructor(
+    type: TType,
+    eventInitDict: { detail: TDetails[TType] } & EventInit,
+  );
+}
+
+/**
+ * Typed custom event (technically a typed alias of `CustomEvent`).
+ * Use with `CustomEventTarget.dispatchEvent` to infer `detail` types
+ * automatically.
+ */
+export const TypedCustomEvent = (
+  typeof CustomEvent !== 'undefined' ? CustomEvent : undefined
+) as typeof _TypedCustomEvent;
