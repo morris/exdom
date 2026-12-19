@@ -2,6 +2,8 @@
 
 ## NEXT
 
+- BREAKING: In `setText`, set `textContent` instead of `innerText`
+- Simplify docs
 - Update dependencies
 
 ## 2.1.0
