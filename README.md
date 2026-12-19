@@ -39,8 +39,7 @@ import { ... } from './exdom.js';
 ## Usage
 
 A very basic to-do app with exdom could look like this (in TypeScript, but
-JavaScript is equally possible) and covers most of exdom's
-[functions](https://morris.github.io/exdom):
+JavaScript is equally possible) and covers most of exdom's functionality:
 
 ```ts
 import {
@@ -180,7 +179,7 @@ function TodoItem(el: CustomEventElement<TodoAppEvents>) {
 TodoApp(qsr(document, '#app'));
 ```
 
-## API Reference
+## Reference
 
 ```ts
 /**
@@ -257,14 +256,14 @@ export function setAttr(
 );
 
 /**
- * Sets inner HTML softly, i.e. without changing anything if the inner HTML
- * already matches the given HTML.
+ * Sets inner HTML softly, i.e. tracks the last set HTML value and skips
+ * setting the same value again.
  */
 export function setHTML(el: HTMLElement, html: string);
 
 /**
- * Sets inner text softly, i.e. without changing anything if the inner text
- * already matches the given text.
+ * Sets text content softly, i.e. tracks the last set text content and skips
+ * setting the same text content again.
  */
 export function setText(el: HTMLElement, text: string);
 
